@@ -1,4 +1,23 @@
-# Company research control room
+# multi-agent-portfolio
+
+AI agents that gather evidence for venture-builder portfolio reports but can never approve them. Every claim is bound to an exact passage of a saved source, its reporting period and a named reviewer. Built for my MSc dissertation with CPIT Venture Builder.
+
+![The research control room overview, showing identity holds, running research, reviews awaiting a decision and withheld sources (fixture data)](docs/portfolio/control_room.png)
+
+## Results
+
+Fourteen labelled cases, each run three times under three conditions:
+
+| | No gate | Gate inside the producing step | Gate in a separate verifier role |
+|---|---|---|---|
+| Supported claims emitted | 5 | 5 | 5 |
+| Unsupported claims emitted | 6 | 0 | 0 |
+| Held for review | 3 | 9 | 9 |
+| Precision | 0.455 | 1.000 | 1.000 |
+
+The verification gate stopped every unsupported claim without losing a supported one. Moving the same checks into a separate agent changed nothing measurable. The design keeps the separate role anyway, because it gives each step its own permissions and a clear record of every refusal. The cases and rules were written together, so these results show the mechanism works. They do not measure accuracy on real companies, which needs a prospective pilot.
+
+## How it works
 
 A local **evidence-first public-company research control room**: a Next.js operator UI plus a bounded FastAPI research API. It binds a case to one Companies House number, runs a staged public-web workflow, admits only verbatim spans from captured snapshots, and stops at a named human gate.
 
